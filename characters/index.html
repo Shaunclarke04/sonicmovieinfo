@@ -4,6 +4,46 @@
 <meta charset="utf-8">
 <link href="/css/styles.css" rel="stylesheet">
 <title>Sonic Movie Info | Characters</title>
+<style>
+details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    background: var(--card-background);
+	margin-inline: clamp(16px, calc(25vw - 100px), 25%);
+}
+
+details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    list-style: none;
+    background: var(--header-background);
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+details .card-grid-small {
+    padding: 20px;
+}
+</style>
 </head>
 <h1>Sonic Movie Info | Characters</h1>
 <div id="header">
@@ -14,31 +54,27 @@
 	<a href="/characters/" class="active">Characters</a>
 </div>
 <div id="content">
-<h2 style="color: #eee;
-		   text-align: center;
-		   padding: 8%;
-		   font-size: 200%">Characters page WIP</h2>
-<div class="character_page">
+<div class="character_page" style="padding-top: 5%">
 <details><summary>Mobians</summary>
 	<div class="card-grid-small">
 		<div class="card">
-			<h2>Sonic</h2>
+			<h2>Sonic The Hedgehog</h2>
 		</div>
 		<div class="card">
 			<h2>Miles 'Tails' Prower</h2>
 		</div>
 		<div class="card">
-			<h2>Knuckles</h2>
+			<h2>Knuckles The Echidna</h2>
 		</div>
 		<div class="card">
-			<h2>Shadow</h2>
+			<h2>Shadow The Hedgehog</h2>
 		</div>
 		<div class="card">
 			<h2>Amy Rose</h2>
 		</div>
 	</div>
 </details><br>
-<details><summary>Wachowski Family</summary>
+<details><summary>Wachowski/Handel Family</summary>
 	<div class="card-grid-small">
 		<div class="card">
 			<h2>Tom Wachowski</h2>
@@ -47,7 +83,10 @@
 			<h2>Maddie Wachowski</h2>
 		</div>
 		<div class="card">
-			<h2>Rachel Handall</h2>
+			<h2>Rachel Handel</h2>
+		</div>
+		<div class="card">
+			<h2>Randall Handel</h2>
 		</div>
 		<div class="card">
 			<h2>Jojo</h2>
@@ -82,17 +121,32 @@
 			<h2>Director Rockwell</h2>
 		</div>
 		<div class="card">
-			<h2>Randall Handell</h2>
+			<h2>Randall Handel</h2>
 		</div>
 	</div>
 </details><br>
-<details><summary>Misc.</summary>
+<details><summary>Whipple Family &amp; Accociates</summary>
 	<div class="card-grid-small">
 		<div class="card">
-			<h2>Crazy Carl</h2>
+			<h2>Wade Whipple</h2>
 		</div>
 		<div class="card">
-			<h2>Wade Whipple</h2>
+			<h2>Wanda Whipple</h2>
+		</div>
+		<div class="card">
+			<h2>Wendy Whipple</h2>
+		</div>
+		<div class="card">
+			<h2>Pete Whipple</h2>
+		</div>
+		<div class="card">
+			<h2>Willoughby</h2>
+		</div>
+		<div class="card">
+			<h2>Mason</h2>
+		</div>
+		<div class="card">
+			<h2>Susie Barnes</h2>
 		</div>
 	</div>
 </details><br>
