@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="/css/styles.css" rel="stylesheet">
+<title>Sonic Movie Info | Family Tree</title>
+<style>
+.tree-viewer {
+    width: 100%;
+    border: 1px solid #555;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tree-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: #333;
+}
+
+.tree-controls button {
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+.tree-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 800px;
+    background: #fff;
+    padding: 10px;
+}
+
+.tree-scroll img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform-origin: top left;
+}
+#zoom-level {
+	color: white
+}
+</style>
+</head>
+<body>
+<h1>Sonic Movie Info | Wachowski Family Tree</h1>
+<div id="header">
+	<a href="/">Home</a> |
+	<a href="/timeline/">Timeline</a> |
+	<a href="/trees/" class="active">Family Trees</a> |
+	<a href="/movies/">Movies &amp; Shows</a> |
+	<a href="/characters/">Characters</a>
+</div>
+<div id="content">
+	<div class="tree-viewer">
+    <div class="tree-controls">
+        <button id="zoom-out">−</button>
+        <span id="zoom-level">100%</span>
+        <button id="zoom-in">+</button>
+        <button id="zoom-reset">Reset</button>
+    </div>
+
+    <div class="tree-scroll">
+        <img id="family-tree"
+			 alt="Sonic Movie Family Trees"
+			 src="/images/family-tree.png">
+    </div>
+</div>
+</div>
+<div id="footer">
+	<p>Site, Layout &amp; Content &copy; Shaun Clarke 2026 <br> Sonic the Hedgehog &amp; Characters &copy; Sega &amp; Paramount Pictures <br> Not affiliated with or endorsed by Sega or Paramount</p>
+	<a href="https://bsky.app/profile/shaunclarke.co.uk">Bluesky</a> |
+	<a href="https://x.com/blood_nixie">Twitter</a> |
+	<a href="https://shaunclarke.co.uk/projects">Other Projects</a> |
+	<a href="https://www.sega.com">Sega</a> |
+	<a href="https://www.paramount.com/">Paramount</a> |
+	<a href="https://github.com/Shaunclarke04/sonicmovieinfo">Github</a>
+</div>
+<script>
+const image = document.getElementById("family-tree");
+const zoomLevel = document.getElementById("zoom-level");
+const container = document.querySelector(".tree-scroll");
+
+let zoom = 1;
+
+function updateZoom() {
+    image.style.width = `${zoom * 100}%`;
+    zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+}
+
+document.getElementById("zoom-in").addEventListener("click", () => {
+    zoom = Math.min(zoom + 0.1, 3);
+    updateZoom();
+});
+
+document.getElementById("zoom-out").addEventListener("click", () => {
+    zoom = Math.max(zoom - 0.1, 0.2);
+    updateZoom();
+});
+
+document.getElementById("zoom-reset").addEventListener("click", () => {
+    zoom = 1;
+    updateZoom();
+});	
+</script>
+</body>
+</html>
